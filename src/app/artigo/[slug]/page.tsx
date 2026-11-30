@@ -66,8 +66,39 @@ export default async function ArticlePage({ params }: Props) {
       ? relatedArticles
       : allArticles.filter((a) => a.id !== article.id).slice(0, 3);
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": `https://portalinfobr.cc/artigo/${article.slug}`
+    },
+    "headline": article.title,
+    "description": article.subtitle,
+    "image": [article.coverImage],
+    "datePublished": new Date().toISOString(),
+    "dateModified": new Date().toISOString(),
+    "author": {
+      "@type": "Organization",
+      "name": "Redação Portal Info BR",
+      "url": "https://portalinfobr.cc"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Portal Info BR",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://portalinfobr.cc/icon.png"
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <Header />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-8 w-full">
